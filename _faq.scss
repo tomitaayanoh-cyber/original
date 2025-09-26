@@ -1,0 +1,148 @@
+@use'mixin' as m;
+
+.page-title {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+
+    span {
+        display: block;
+        font-size: 1rem;
+        font-weight: lighter;
+        margin-top: 20px;
+    }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    align-items: center;
+
+    .return-btn {
+        position: relative;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        border: 1px solid #f8f8ef;
+        border-radius: 50%;
+
+        span {
+            display: block;
+            background-color: #f8f8ef;
+            width: 60%;
+            height: 1px;
+            position: absolute;
+            left: 19%;
+
+            &:nth-child(1) {
+                top: 50%;
+                transform: rotate(-45deg);
+            }
+
+            &:nth-child(2) {
+                top: 50%;
+                transform: rotate(45deg);
+            }
+        }
+    }
+}
+
+#faq {
+    font-family: "Open Sans", sans-serif;
+    color: #f8f8ef;
+    background-color: #2F324F;
+    margin: 0 auto;
+    padding: 50px 0 100px 0;
+
+    .faq-list {
+        padding: 100px 0;
+
+        .accordion {
+            max-width: 790px;
+            margin: 0 auto 25px auto;
+            border: 1px solid #f8f8ef;
+            border-radius: 5px;
+
+            @include m.sp {
+                max-width: 600px;
+                font-size: 0.8rem;
+            }
+
+            @include m.min {
+                max-width: 380px;
+            }
+
+            summary {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                padding: 1em 2em;
+                color: #f8f8ef;
+                text-align: left;
+                cursor: pointer;
+
+                &::-webkit-details-marker {
+                    display: none;
+                }
+
+                &::after {
+                    transform: translateY(-25%) rotate(45deg);
+                    width: 7px;
+                    height: 7px;
+                    margin-left: 10px;
+                    border-bottom: 3px solid #f8f8efb3;
+                    border-right: 3px solid #f8f8efb3;
+                    content: '';
+                    transition: transform .3s;
+                }
+            }
+        }
+
+        .accordion p {
+            transform: translateY(-10px);
+            opacity: 1;
+            margin: 0;
+            padding: 1rem 2rem;
+            text-align: left;
+            color: #f8f8ef;
+            transition: transform .5s, opacity .5s;
+        }
+    }
+
+    .open {
+        .accordion summary::after {
+            transform: rotate(225deg);
+        }
+
+        .accordion p {
+            transform: none;
+            opacity: 1;
+            padding: 1rem 2rem;
+            text-align: left;
+        }
+    }
+
+    .form {
+        p {
+            font-size: 0.8rem;
+            padding: 50px 10%;
+        }
+
+        .contact-btn {
+            a {
+                border: 1px solid #f8f8ef;
+                border-radius: 5px;
+                padding: 10px 30px;
+            }
+
+            img {
+                width: 25px;
+                margin-right: 20px;
+            }
+        }
+    }
+
+
+}
